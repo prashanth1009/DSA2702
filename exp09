@@ -1,0 +1,29 @@
+
+import hashlib
+
+def get_hash(filename):
+    sha = hashlib.sha256()
+
+    file = open(filename, "rb")
+    data = file.read()
+    sha.update(data)
+    file.close()
+
+    return sha.hexdigest()
+
+filename = input("Enter file name: ")
+
+original_hash = get_hash(filename)
+
+print("Original Hash:", original_hash)
+
+input("Modify the file and press Enter...")
+
+new_hash = get_hash(filename)
+
+print("New Hash:", new_hash)
+
+if original_hash == new_hash:
+    print("File is not modified")
+else:
+    print("File is modified")

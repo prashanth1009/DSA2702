@@ -1,0 +1,57 @@
+print("SECURITY POLICY VALIDATION")
+
+servers = {
+    "Dev-Server": {
+        "password_length": 8,
+        "mfa": False,
+        "password_age": 120,
+        "protocols": ["http", "telnet"]
+    },
+
+    "Web-Server": {
+        "password_length": 15,
+        "mfa": True,
+        "password_age": 30,
+        "protocols": ["https"]
+    },
+
+    "Database-Server": {
+        "password_length": 10,
+        "mfa": False,
+        "password_age": 60,
+        "protocols": ["https", "telnet"]
+    }
+}
+
+for server in servers:
+    errors = []
+    data = servers[server]
+
+    if data["password_length"] < 12:
+        errors.append("Password shorter than 12 characters")
+
+    if data["mfa"] == False:
+        errors.append("MFA is not enabled")
+
+    if data["password_age"] > 90:
+        errors.append("Password older than 90 days")
+
+    disallowed = []
+
+    for protocol in data["protocols"]:
+        if protocol in ["http", "telnet"]:
+            disallowed.append(protocol)
+
+    if len(disallowed) > 0:
+        errors.append("Disallowed protocols: " + ", ".join(disallowed))
+
+    if len(errors) == 0:
+        print("\n" + server + ": PASS")
+        print("   - All security policies are satisfied")
+    else:
+        print("\n" + server + ": FAIL")
+
+        for error in errors:
+            print("   - " + error)
+
+print("\nSecurity Policy Validation Completed")

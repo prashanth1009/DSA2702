@@ -1,0 +1,17 @@
+print("DENIAL OF SERVICE SIMULATION")
+
+server_capacity = 100
+
+requests = [20, 50, 80, 120, 150]
+
+for request in requests:
+    print("\nIncoming Requests:", request)
+
+    if request <= server_capacity:
+        print("Server Status: AVAILABLE")
+        print("Legitimate Users: Access Granted")
+    else:
+        print("Server Status: OVERLOADED")
+        print("Legitimate Users: Access Denied")
+
+print("\nDoS Simulation Completed")

@@ -1,0 +1,19 @@
+print("ASSET RISK MAPPING")
+
+assets = [
+    ["Computer System", "Virus Attack", "No Antivirus"],
+    ["Database", "Data Theft", "Weak Password"],
+    ["Network", "Network Attack", "Poor Firewall"],
+    ["Website", "Website Hacking", "Outdated Software"]
+]
+
+print("-" * 75)
+print("{:<20} {:<20} {:<30}".format(
+    "Asset", "Threat", "Vulnerability"))
+print("-" * 75)
+
+for item in assets:
+    print("{:<20} {:<20} {:<30}".format(
+        item[0], item[1], item[2]))
+
+print("-" * 75)

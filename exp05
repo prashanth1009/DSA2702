@@ -1,0 +1,29 @@
+print("MALICIOUS FILE DETECTION")
+
+files = [
+    "report.pdf",
+    "photo.jpg",
+    "invoice.pdf.exe",
+    "setup.exe",
+    "document.docx",
+    "image.png.bat"
+]
+
+risky_extensions = [".exe", ".bat", ".cmd", ".scr", ".vbs"]
+
+for file in files:
+    parts = file.split(".")
+    extension = "." + parts[-1]
+
+    if extension in risky_extensions:
+        print("\n" + file + " : MALICIOUS")
+
+        if len(parts) > 2:
+            print("   - Double extension detected")
+        else:
+            print("   - Risky file extension detected")
+
+    else:
+        print("\n" + file + " : SAFE")
+
+print("\nFile Checking Completed")

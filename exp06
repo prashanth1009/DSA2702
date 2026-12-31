@@ -1,0 +1,31 @@
+print("PHISHING EMAIL DETECTION")
+
+email = input("Enter email message: ")
+sender = input("Enter sender email: ")
+
+score = 0
+
+if "urgent" in email.lower() or "immediately" in email.lower():
+    score = score + 1
+    print("- Urgent language detected")
+
+if "password" in email.lower():
+    score = score + 1
+    print("- Password request detected")
+
+if "bit.ly" in email.lower() or "tinyurl" in email.lower():
+    score = score + 1
+    print("- Suspicious link detected")
+
+if any(char.isdigit() for char in sender.split("@")[-1].split("." )[0]):
+    score = score + 1
+    print("- Suspicious sender domain detected")
+
+if score >= 3:
+    print("\nResult: HIGH RISK - PHISHING EMAIL")
+elif score >= 1:
+    print("\nResult: MEDIUM RISK - SUSPICIOUS EMAIL")
+else:
+    print("\nResult: LOW RISK - NO COMMON INDICATORS")
+
+print("Phishing Score:", score)

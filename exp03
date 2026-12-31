@@ -1,0 +1,30 @@
+print("QUANTITATIVE RISK ASSESSMENT")
+
+risks = [
+    ["Virus Attack", 2, 2],
+    ["Data Theft", 4, 5],
+    ["Network Attack", 3, 4],
+    ["Website Hacking", 5, 5]
+]
+
+print("-" * 65)
+print("{:<20} {:<12} {:<12} {:<12}".format(
+    "Threat", "Likelihood", "Impact", "Risk Score"))
+print("-" * 65)
+
+for risk in risks:
+    score = risk[1] * risk[2]
+
+    if score <= 5:
+        level = "Low"
+    elif score <= 15:
+        level = "Medium"
+    else:
+        level = "High"
+
+    print("{:<20} {:<12} {:<12} {:<12}".format(
+        risk[0], risk[1], risk[2], score))
+
+    print("Risk Level:", level)
+
+print("-" * 65)

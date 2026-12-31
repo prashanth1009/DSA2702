@@ -1,0 +1,11 @@
+risks = {
+    "Unauthorized Access": "Use strong passwords and Multi-Factor Authentication",
+    "Data Theft": "Use Data Encryption",
+    "Malware Attack": "Install Antivirus Software",
+    "Data Loss": "Take Regular Backups",
+    "Network Attack": "Use Firewall and IDS"
+}
+print("SECURITY CONTROL RECOMMENDATIONS")
+for risk, control in risks.items():
+    print("\nRisk:", risk)
+    print("Recommended Control:", control)

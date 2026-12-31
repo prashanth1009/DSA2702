@@ -1,0 +1,15 @@
+print("CIA TRIAD DEMONSTRATION")
+password = input("Enter password: ")
+if password == "admin123":
+    print("Confidentiality: Access Granted")
+else:
+    print("Confidentiality: Access Denied")
+data = "Hello World"
+print("\nOriginal Data:", data)
+new_data = input("Enter new data: ")
+if new_data == data:
+    print("Integrity: Data is unchanged")
+else:
+    print("Integrity: Data has been modified")
+print("\nAvailability: System is available")
+print("Information can be accessed anytime")

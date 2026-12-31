@@ -1,0 +1,49 @@
+import random
+
+print("SECURITY AWARENESS QUIZ")
+
+questions = [
+    ["What is phishing?", 
+     ["A type of cyber attack", "A computer game", "A software update", "A hardware device"], 1],
+
+    ["Which password is more secure?",
+     ["123456", "password", "Ganesh123", "G@7#kL9!pQ"], 4],
+
+    ["What should you do with a suspicious email?",
+     ["Open it", "Click the link", "Delete or report it", "Share it"], 3],
+
+    ["What is the purpose of antivirus software?",
+     ["Create files", "Detect malware", "Browse websites", "Send emails"], 2],
+
+    ["What does MFA stand for?",
+     ["Multi-Factor Authentication", "Main File Access", "Multiple File Application", "Manual Firewall Access"], 1]
+]
+
+random.shuffle(questions)
+
+score = 0
+
+for q in questions:
+    print("\n" + q[0])
+
+    for i in range(4):
+        print(i + 1, ".", q[1][i])
+
+    answer = int(input("Enter your answer (1-4): "))
+
+    if answer == q[2]:
+        print("Correct Answer!")
+        score = score + 1
+    else:
+        print("Wrong Answer!")
+
+print("\nQUIZ RESULT")
+print("Total Questions:", len(questions))
+print("Correct Answers:", score)
+print("Wrong Answers:", len(questions) - score)
+print("Final Score:", score, "/", len(questions))
+
+if score >= 4:
+    print("Result: PASS")
+else:
+    print("Result: FAIL")
