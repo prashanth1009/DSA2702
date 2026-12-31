@@ -1,0 +1,22 @@
+import hmac
+import hashlib
+
+key = b"secretkey"
+
+message = input("Enter message: ").encode()
+
+# Generate HMAC
+hmac_value = hmac.new(key, message, hashlib.sha256).hexdigest()
+
+print("Generated HMAC:", hmac_value)
+
+# Verify HMAC
+verify = hmac.compare_digest(
+    hmac_value,
+    hmac.new(key, message, hashlib.sha256).hexdigest()
+)
+
+if verify:
+    print("Message Integrity Verified")
+else:
+    print("Message Integrity Failed")
